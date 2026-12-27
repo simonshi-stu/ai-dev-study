@@ -1,0 +1,677 @@
+{
+ "run": "report-80-baseline",
+ "config": "report 基线（一次生成）",
+ "total": 80,
+ "correct": 30,
+ "accuracy": 0.375,
+ "avg_steps": 1.0,
+ "input_tokens": 76867,
+ "output_tokens": 8304,
+ "cost_cny": 0.220166,
+ "ms_per_question": 793.8522837500386,
+ "failed_queries": 3,
+ "by_difficulty": {
+  "moderate": {
+   "total": 21,
+   "correct": 9,
+   "accuracy": 0.42857142857142855
+  },
+  "challenging": {
+   "total": 54,
+   "correct": 19,
+   "accuracy": 0.35185185185185186
+  },
+  "simple": {
+   "total": 5,
+   "correct": 2,
+   "accuracy": 0.4
+  }
+ },
+ "data": "real",
+ "evidence_used": true,
+ "questions_with_evidence": 46,
+ "split": "report",
+ "seed": 20261214,
+ "questions": [
+  {
+   "id": "3",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT CAST(SUM(CASE WHEN s.District = 'Unified School District' THEN 1 ELSE 0 END) AS REAL) / NULLIF(SUM(CASE WHEN s.District = 'Elementary School District' THEN 1 ELSE 0 END), 0) FROM schools s WHERE s.County = 'Orange' AND s.StatusType = 'Merged'",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "9",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT s.NCESSchool\nFROM frpm f\nJOIN schools s ON s.CDSCode = f.CDSCode\nWHERE f.CDSCode IN ('1751010130583', '1612910137588', '1611760134270')\n  AND f.`Enrollment (Ages 5-17)` = (\n      SELECT MAX(f2.`Enrollment (Ages 5-17)`)\n      FROM frpm f2\n      WHERE f2.CDSCode IN ('1751010130583', '1612910137588', '1611760134270')\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "15",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT s.School, s.Phone\nFROM schools s\nJOIN satscores sc ON sc.cds = s.CDSCode\nWHERE s.Charter = 1\n  AND s.FundingType = 'Statewide Benefit'\n  AND sc.NumGE1500 = (\n      SELECT MAX(sc2.NumGE1500)\n      FROM schools s2\n      JOIN satscores sc2 ON sc2.cds = s2.CDSCode\n      WHERE s2.Charter = 1\n        AND s2.FundingType = 'Statewide Benefit'\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "19",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT MIN(f.`Low Grade`) AS lowest_grade\nFROM frpm f\nJOIN schools s ON f.CDSCode = s.CDSCode\nWHERE s.NCESDist = '0632640';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "25",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(COALESCE(s.NumTstTakr, 0)), 2) AS avg_sat_test_takers\nFROM schools sch\nLEFT JOIN satscores s ON s.cds = sch.CDSCode\nWHERE sch.County = 'Los Angeles'\n  AND sch.OpenDate >= '2007-01-01'\n  AND sch.OpenDate < '2008-01-01'\n  AND sch.DOCType = 'School District';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "48",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT s.County AS county_name, COALESCE(SUM(st.NumTstTakr), 0) AS total_sat_test_takers\nFROM schools s\nJOIN frpm f ON f.CDSCode = s.CDSCode\nLEFT JOIN satscores st ON st.cds = s.CDSCode\nWHERE f.`NSLP Provision Status` = 'Provision 2'\n  AND s.Magnet = 1\nGROUP BY s.County;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "50",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT DISTINCT c.name, c.artist, c.isPromo\nFROM cards c\nJOIN (\n    SELECT uuid\n    FROM rulings\n    GROUP BY uuid\n    HAVING COUNT(*) = (\n        SELECT MAX(cnt)\n        FROM (\n            SELECT COUNT(*) AS cnt\n            FROM rulings\n            GROUP BY uuid\n        )\n    )\n) r ON c.uuid = r.uuid;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "51",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT ROUND(100.0 * COUNT(DISTINCT CASE WHEN st.language = 'Chinese Simplified' THEN c.uuid END) / COUNT(DISTINCT c.uuid), 2) AS percentage FROM cards c LEFT JOIN sets s ON c.setCode = s.code LEFT JOIN set_translations st ON s.code = st.setCode;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "52",
+   "difficulty": "simple",
+   "correct": false,
+   "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "54",
+   "difficulty": "simple",
+   "correct": true,
+   "sql": "SELECT id FROM cards WHERE duelDeck = 'a';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "55",
+   "difficulty": "simple",
+   "correct": true,
+   "sql": "SELECT COUNT(DISTINCT c.uuid) FROM cards c JOIN legalities l ON l.uuid = c.uuid WHERE c.borderColor = 'white' AND l.status = 'Banned'",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "56",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT COUNT(DISTINCT c.uuid) FROM cards c WHERE (c.power IS NULL OR c.power LIKE '%*%') AND EXISTS (SELECT 1 FROM rulings r WHERE r.uuid = c.uuid AND r.text LIKE '%triggered ability%')",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "61",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT l.format, GROUP_CONCAT(DISTINCT c.name) AS banned_card_names\nFROM legalities l\nJOIN cards c ON c.uuid = l.uuid\nWHERE l.status = 'Banned'\nGROUP BY l.format\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "63",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT MAX(CAST(substr(s.releaseDate, 1, 4) AS INTEGER)) - MIN(CAST(substr(s.releaseDate, 1, 4) AS INTEGER)) FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Tarmogoyf' AND c.frameVersion IS NOT NULL;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "77",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT c.name\nFROM cards c\nJOIN sets s ON c.setCode = s.code\nWHERE s.name = 'Dark Ascension'\n  AND c.keywords LIKE '%Flash%'\n  AND c.convertedManaCost = (\n      SELECT MAX(c2.convertedManaCost)\n      FROM cards c2\n      JOIN sets s2 ON c2.setCode = s2.code\n      WHERE s2.name = 'Dark Ascension'\n        AND c2.keywords LIKE '%Flash%'\n  )\nORDER BY c.name;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "93",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT c.type, COUNT(*) AS count\nFROM cards c\nJOIN foreign_data f ON f.uuid = c.uuid\nWHERE c.watermark = 'boros'\n  AND f.language IS NOT NULL\n  AND f.language <> 'English'\nGROUP BY c.type\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM cards c2\n        JOIN foreign_data f2 ON f2.uuid = c2.uuid\n        WHERE c2.watermark = 'boros'\n          AND f2.language IS NOT NULL\n          AND f2.language <> 'English'\n        GROUP BY c2.type\n    )\n);",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "99",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT s.name, s.releaseDate\nFROM cards c\nJOIN sets s ON s.code = c.setCode\nWHERE c.name = 'Tarmogoyf'\n  AND c.isReprint = 1\n  AND c.frameVersion IS NOT NULL\n  AND CAST(substr(s.releaseDate, 1, 4) AS INTEGER) - CAST(c.frameVersion AS INTEGER) >= 10\nGROUP BY s.code, s.name, s.releaseDate\nORDER BY s.releaseDate, s.name;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "110",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(c.convertedManaCost), 1) AS average_mana_value\nFROM cards c\nWHERE c.edhrecRank BETWEEN 1 AND 1000\n  AND c.types LIKE '%Creature%'\n  AND EXISTS (\n      SELECT 1\n      FROM legalities l\n      WHERE l.uuid = c.uuid\n        AND l.status = 'Banned'\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "112",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT COUNT(*) FROM cards c JOIN sets s ON c.setCode = s.code WHERE strftime('%Y', c.originalReleaseDate) = '2014' AND s.mtgoCode IS NOT NULL AND s.mtgoCode <> '';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "116",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT COUNT(DISTINCT fd.language) FROM foreign_data fd JOIN cards c ON c.uuid = fd.uuid WHERE c.name = 'Swamp' AND fd.language IS NOT NULL;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "118",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT u.DisplayName\nFROM posts p\nJOIN users u ON u.Id = p.LastEditorUserId\nWHERE p.Title = 'Examples for teaching: Correlation does not mean causation';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "122",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT p.Id, p.OwnerDisplayName\nFROM posts p\nWHERE strftime('%Y', p.CreaionDate) = '2010'\nORDER BY p.FavoriteCount DESC\nLIMIT 1;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "123",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT p.ViewCount, p.LastEditorDisplayName FROM posts p WHERE p.Title = 'Computer game datasets'",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "126",
+   "difficulty": "simple",
+   "correct": false,
+   "sql": "SELECT COUNT(*) FROM comments c JOIN posts p ON c.PostId = p.Id WHERE c.Score = 0 AND (SELECT COUNT(*) FROM comments c2 WHERE c2.PostId = c.PostId) = 1;",
+   "steps": 1,
+   "error": "interrupted"
+  },
+  {
+   "id": "127",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT SUM(u.Reputation) AS TotalReputation\nFROM users u\nWHERE u.Location = 'United Kingdom'\n  AND EXISTS (\n      SELECT 1\n      FROM posts p\n      WHERE p.OwnerUserId = u.Id\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "147",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN u.Reputation IS NULL OR u.Reputation < 1000 THEN 1 ELSE 0 END) / COUNT(*), 2) AS Percentage FROM posts p LEFT JOIN users u ON p.OwnerUserId = u.Id WHERE strftime('%Y', p.CreaionDate) = '2010' AND p.Score > 5;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "149",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(\n  (SELECT y.Consumption FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID\n   WHERE c.Segment = 'SME' AND c.Currency = 'CZK' AND y.Date LIKE '2013%'\n   ORDER BY y.Consumption ASC, c.CustomerID ASC LIMIT 1)\n  -\n  (SELECT y.Consumption FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID\n   WHERE c.Segment = 'LAM' AND c.Currency = 'CZK' AND y.Date LIKE '2013%'\n   ORDER BY y.Consumption ASC, c.CustomerID ASC LIMIT 1), 2) AS SME_minus_LAM,\nROUND(\n  (SELECT y.Consumption FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID\n   WHERE c.Segment = 'LAM' AND c.Currency = 'CZK' AND y.Date LIKE '2013%'\n   ORDER BY y.Consumption ASC, c.CustomerID ASC LIMIT 1)\n  -\n  (SELECT y.Consumption FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID\n   WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND y.Date LIKE '2013%'\n   ORDER BY y.Consumption ASC, c.CustomerID ASC LIMIT 1), 2) AS LAM_minus_KAM,\nROUND(\n  (SELECT y.Consumption FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID\n   WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND y.Date LIKE '2013%'\n   ORDER BY y.Consumption ASC, c.CustomerID ASC LIMIT 1)\n  -\n  (SELECT y.Consumption FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID\n   WHERE c.Segment = 'SME' AND c.Currency = 'CZK' AND y.Date LIKE '2013%'\n   ORDER BY y.Consumption ASC, c.CustomerID ASC LIMIT 1), 2) AS KAM_minus_SME;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "155",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT CAST((julianday(MAX(t.Date || ' ' || t.Time)) - julianday(MIN(t.Date || ' ' || t.Time))) * 1440 AS INTEGER) FROM transactions_1k t JOIN gasstations g ON t.GasStationID = g.GasStationID WHERE g.Country = 'CZE' AND t.Price > 1000;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "157",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(CASE WHEN c.Currency = 'EUR' THEN q.total END), 2) AS EUR_avg, ROUND(AVG(CASE WHEN c.Currency = 'CZK' THEN q.total END), 2) AS CZK_avg FROM (SELECT y.CustomerID, SUM(y.Consumption) AS total FROM yearmonth y WHERE y.Date IN ('2013-04', '2013-05', '2013-06') GROUP BY y.CustomerID HAVING COUNT(DISTINCT y.Date) = 3) q JOIN customers c ON c.CustomerID = q.CustomerID WHERE c.Currency IN ('EUR', 'CZK')",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "158",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT ROUND(\n  (SELECT MAX(total) FROM (\n    SELECT SUM(Consumption) AS total\n    FROM yearmonth\n    WHERE substr(Date, 1, 4) = '2013'\n    GROUP BY substr(Date, 1, 7)\n  ))\n  -\n  (SELECT MAX(total) FROM (\n    SELECT SUM(Consumption) AS total\n    FROM yearmonth\n    WHERE substr(Date, 1, 4) = '2012'\n    GROUP BY substr(Date, 1, 7)\n  ))\n) AS difference;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "161",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND y.Date LIKE '2013%' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) t;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "165",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT p.player_name\nFROM Player p\nJOIN Player_Attributes pa ON pa.player_api_id = p.player_api_id\nWHERE p.height > 180\nGROUP BY p.player_api_id, p.player_name\nORDER BY AVG(pa.heading_accuracy) DESC, p.player_api_id ASC\nLIMIT 10;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "169",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT ROUND((a.overall_rating - p.overall_rating) * 100.0 / p.overall_rating, 2) AS percentage_higher\nFROM (\n    SELECT pa.overall_rating\n    FROM Player_Attributes pa\n    JOIN Player pl ON pl.player_api_id = pa.player_api_id\n    WHERE pl.player_name = 'Ariel Borysiuk'\n    ORDER BY pa.date DESC\n    LIMIT 1\n) a,\n(\n    SELECT pa.overall_rating\n    FROM Player_Attributes pa\n    JOIN Player pl ON pl.player_api_id = pa.player_api_id\n    WHERE pl.player_name = 'Paulin Puel'\n    ORDER BY pa.date DESC\n    LIMIT 1\n) p;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "170",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT pa.date\nFROM Player_Attributes pa\nJOIN Player p ON p.player_api_id = pa.player_api_id\nWHERE p.player_name = 'Kevin Constant'\n  AND pa.crossing = (\n      SELECT MAX(pa2.crossing)\n      FROM Player_Attributes pa2\n      JOIN Player p2 ON p2.player_api_id = pa2.player_api_id\n      WHERE p2.player_name = 'Kevin Constant'\n  )\nORDER BY pa.date ASC\nLIMIT 1;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "171",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN EXISTS (SELECT 1 FROM Player_Attributes pa WHERE pa.player_api_id = p.player_api_id AND pa.overall_rating > 70) THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM Player p WHERE p.height < 180;",
+   "steps": 1,
+   "error": "interrupted"
+  },
+  {
+   "id": "182",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT m.season AS season,\n       COUNT(DISTINCT p.player_api_id) AS player_count\nFROM \"Match\" m\nJOIN (\n    SELECT id, home_player_1 AS player_api_id FROM \"Match\"\n    UNION ALL SELECT id, home_player_2 FROM \"Match\"\n    UNION ALL SELECT id, home_player_3 FROM \"Match\"\n    UNION ALL SELECT id, home_player_4 FROM \"Match\"\n    UNION ALL SELECT id, home_player_5 FROM \"Match\"\n    UNION ALL SELECT id, home_player_6 FROM \"Match\"\n    UNION ALL SELECT id, home_player_7 FROM \"Match\"\n    UNION ALL SELECT id, home_player_8 FROM \"Match\"\n    UNION ALL SELECT id, home_player_9 FROM \"Match\"\n    UNION ALL SELECT id, home_player_10 FROM \"Match\"\n    UNION ALL SELECT id, home_player_11 FROM \"Match\"\n    UNION ALL SELECT id, away_player_1 FROM \"Match\"\n    UNION ALL SELECT id, away_player_2 FROM \"Match\"\n    UNION ALL SELECT id, away_player_3 FROM \"Match\"\n    UNION ALL SELECT id, away_player_4 FROM \"Match\"\n    UNION ALL SELECT id, away_player_5 FROM \"Match\"\n    UNION ALL SELECT id, away_player_6 FROM \"Match\"\n    UNION ALL SELECT id, away_player_7 FROM \"Match\"\n    UNION ALL SELECT id, away_player_8 FROM \"Match\"\n    UNION ALL SELECT id, away_player_9 FROM \"Match\"\n    UNION ALL SELECT id, away_player_10 FROM \"Match\"\n    UNION ALL SELECT id, away_player_11 FROM \"Match\"\n) p ON p.id = m.id\nWHERE m.home_team_goal - m.away_team_goal >= 5\n  AND p.player_api_id IS NOT NULL\nGROUP BY m.season\nORDER BY m.season;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "187",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT c.name\nFROM Country c\nJOIN \"Match\" m ON m.country_id = c.id\nJOIN Player p ON p.player_api_id IN (\n    m.home_player_1, m.home_player_2, m.home_player_3, m.home_player_4, m.home_player_5,\n    m.home_player_6, m.home_player_7, m.home_player_8, m.home_player_9, m.home_player_10,\n    m.home_player_11, m.away_player_1, m.away_player_2, m.away_player_3, m.away_player_4,\n    m.away_player_5, m.away_player_6, m.away_player_7, m.away_player_8, m.away_player_9,\n    m.away_player_10, m.away_player_11\n)\nWHERE p.weight <= 160\nGROUP BY c.id, c.name\nHAVING COUNT(*) = (\n    SELECT MIN(cnt) FROM (\n        SELECT COUNT(*) AS cnt\n        FROM Country c2\n        JOIN \"Match\" m2 ON m2.country_id = c2.id\n        JOIN Player p2 ON p2.player_api_id IN (\n            m2.home_player_1, m2.home_player_2, m2.home_player_3, m2.home_player_4, m2.home_player_5,\n            m2.home_player_6, m2.home_player_7, m2.home_player_8, m2.home_player_9, m2.home_player_10,\n            m2.home_player_11, m2.away_player_1, m2.away_player_2, m2.away_player_3, m2.away_player_4,\n            m2.away_player_5, m2.away_player_6, m2.away_player_7, m2.away_player_8, m2.away_player_9,\n            m2.away_player_10, m2.away_player_11\n        )\n        WHERE p2.weight <= 160\n        GROUP BY c2.id\n    )\n)",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "191",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT COUNT(DISTINCT player_api_id) FROM Player_Attributes WHERE jumping >= 80 AND date BETWEEN '2007-02-22' AND '2007-08-30';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "195",
+   "difficulty": "simple",
+   "correct": false,
+   "sql": "SELECT d.district_id FROM client c JOIN disp dp ON dp.client_id = c.client_id JOIN account a ON a.account_id = dp.account_id JOIN district d ON d.district_id = a.district_id WHERE c.gender = 'F' AND c.birth_date = '1976-01-29' LIMIT 1;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "208",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(avg_salary), 2) AS avg_of_avg_salaries, COUNT(*) AS district_count\nFROM (\n    SELECT d.district_id, AVG(d.A11) AS avg_salary\n    FROM district d\n    JOIN account a ON a.district_id = d.district_id\n    JOIN disp dp ON dp.account_id = a.account_id\n    JOIN client c ON c.client_id = dp.client_id\n    WHERE d.A3 = 'East Bohemia'\n      AND c.birth_date >= '1980-01-01'\n      AND c.birth_date < '1990-01-01'\n    GROUP BY d.district_id\n) t;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "209",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary\nFROM district d\nWHERE d.district_id IN (\n    SELECT DISTINCT c.district_id\n    FROM client c\n    JOIN disp dp ON dp.client_id = c.client_id\n    JOIN account a ON a.account_id = dp.account_id\n    JOIN district ad ON ad.district_id = a.district_id\n    WHERE dp.type = 'OWNER'\n      AND ad.A3 = 'central Bohemia'\n      AND NOT EXISTS (\n          SELECT 1\n          FROM disp dp2\n          JOIN card ca ON ca.disp_id = dp2.disp_id\n          WHERE dp2.account_id = a.account_id\n      )\n)",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "232",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT COUNT(*) AS total_accounts, COUNT(DISTINCT a.district_id) AS district_count, ROUND(AVG(d.A11), 2) AS avg_salary FROM account a JOIN district d ON a.district_id = d.district_id WHERE a.frequency = 'POPLATEK MESICNE' AND a.date >= '1997-01-01' AND a.date < '1998-01-01' AND d.A4 >= 100000",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "236",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_salary\nFROM client c\nJOIN disp dp ON dp.client_id = c.client_id\nJOIN account a ON a.account_id = dp.account_id\nJOIN district d ON d.district_id = a.district_id\nWHERE c.gender = 'F'\n  AND c.birth_date < '1930-01-01';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "242",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT d.forename, d.surname, d.nationality, MAX(ds.points) AS highest_points\nFROM drivers d\nJOIN results r ON r.driverId = d.driverId\nJOIN driverStandings ds ON ds.driverId = d.driverId\nWHERE r.positionOrder = 1\nGROUP BY d.driverId\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "244",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN r.laps = w.laps THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage\nFROM results r\nJOIN drivers d ON d.driverId = r.driverId\nJOIN races ra ON ra.raceId = r.raceId\nJOIN results w ON w.raceId = r.raceId AND w.positionOrder = 1\nWHERE d.nationality = 'Japanese'\n  AND ra.year BETWEEN 2007 AND 2009;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "252",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT d.forename, d.surname, d.url, d.dob, COUNT(q.qualifyId) AS q3_count\nFROM drivers d\nLEFT JOIN qualifying q ON q.driverId = d.driverId AND q.q3 IS NOT NULL AND q.q3 <> ''\nWHERE d.nationality = 'German'\n  AND d.dob BETWEEN '1971-01-01' AND '1985-12-31'\nGROUP BY d.driverId, d.forename, d.surname, d.url, d.dob\nORDER BY q3_count DESC, d.dob ASC;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "254",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT d.nationality\nFROM qualifying q\nJOIN drivers d ON d.driverId = q.driverId\nJOIN races r ON r.raceId = q.raceId\nWHERE r.year = 1995\n  AND r.name = 'Japanese Grand Prix'\n  AND q.q1 IS NOT NULL\n  AND q.q1 = (\n      SELECT MAX(q2.q1)\n      FROM qualifying q2\n      JOIN races r2 ON r2.raceId = q2.raceId\n      WHERE r2.year = 1995\n        AND r2.name = 'Japanese Grand Prix'\n        AND q2.q1 IS NOT NULL\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "259",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT d.forename, d.surname, r.time, d.url\nFROM results r\nJOIN races ra ON r.raceId = ra.raceId\nJOIN drivers d ON r.driverId = d.driverId\nWHERE ra.year = 2017\n  AND ra.name = 'Azerbaijan Grand Prix'\n  AND r.positionOrder = 1;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "282",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT d.surname, r.name\nFROM qualifying q\nJOIN races r ON r.raceId = q.raceId\nJOIN drivers d ON d.driverId = q.driverId\nWHERE r.year = 2017\n  AND q.q2 IS NOT NULL\n  AND q.q2 <> ''\n  AND q.q2 = (\n      SELECT MIN(q2)\n      FROM qualifying q2\n      JOIN races r2 ON r2.raceId = q2.raceId\n      WHERE r2.year = 2017\n        AND q2.q2 IS NOT NULL\n        AND q2.q2 <> ''\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "285",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT d.nationality\nFROM qualifying q\nJOIN races r ON q.raceId = r.raceId\nJOIN drivers d ON q.driverId = d.driverId\nWHERE r.year = 2017\n  AND r.name = 'Italian Grand Prix'\n  AND q.q3 IS NOT NULL\n  AND q.q3 = (\n      SELECT MIN(q2.q3)\n      FROM qualifying q2\n      JOIN races r2 ON q2.raceId = r2.raceId\n      WHERE r2.year = 2017\n        AND r2.name = 'Italian Grand Prix'\n        AND q2.q3 IS NOT NULL\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "296",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT COALESCE(SUM(CASE WHEN e.event_date LIKE '2019%' THEN b.spent END), 0) - COALESCE(SUM(CASE WHEN e.event_date LIKE '2020%' THEN b.spent END), 0) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.type = 'Student Club' AND (e.event_date LIKE '2019%' OR e.event_date LIKE '2020%');",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "299",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT e.event_id\nFROM event e\nJOIN budget b ON b.link_to_event = e.event_id\nWHERE e.status = 'Closed'\nGROUP BY e.event_id\nHAVING SUM(b.spent) * 1.0 / SUM(b.amount) = (\n    SELECT MAX(ratio)\n    FROM (\n        SELECT SUM(b2.spent) * 1.0 / SUM(b2.amount) AS ratio\n        FROM event e2\n        JOIN budget b2 ON b2.link_to_event = e2.event_id\n        WHERE e2.status = 'Closed'\n        GROUP BY e2.event_id\n    )\n);",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "312",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN m.member_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM major maj LEFT JOIN (SELECT DISTINCT link_to_major FROM member) m ON maj.major_id = m.link_to_major;",
+   "steps": 1,
+   "error": "no such column: m.member_id"
+  },
+  {
+   "id": "318",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT e.expense_date, SUM(e.cost) AS total_cost\nFROM expense e\nJOIN member m ON e.link_to_member = m.member_id\nWHERE m.position = 'Vice President'\n  AND e.expense_date = (\n      SELECT MAX(e2.expense_date)\n      FROM expense e2\n      JOIN member m2 ON e2.link_to_member = m2.member_id\n      WHERE m2.position = 'Vice President'\n  )\nGROUP BY e.expense_date;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "320",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT m.college, COUNT(*) AS major_count\nFROM member mem\nJOIN major m ON mem.link_to_major = m.major_id\nGROUP BY m.college\nHAVING COUNT(*) = (\n    SELECT MAX(cnt) FROM (\n        SELECT COUNT(*) AS cnt\n        FROM member mem2\n        JOIN major m2 ON mem2.link_to_major = m2.major_id\n        GROUP BY m2.college\n    )\n)\nORDER BY m.college;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "323",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(event_spent), 2) AS average_spent_per_event FROM (SELECT link_to_event, SUM(spent) AS event_spent FROM budget GROUP BY link_to_event) AS t;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "332",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT c.colour, COUNT(*) AS hero_count, RANK() OVER (ORDER BY COUNT(*) DESC) AS rank\nFROM superhero s\nJOIN publisher p ON s.publisher_id = p.id\nJOIN colour c ON s.eye_colour_id = c.id\nWHERE p.publisher_name = 'Marvel Comics'\n  AND s.eye_colour_id IS NOT NULL\nGROUP BY c.colour\nORDER BY hero_count DESC, c.colour ASC;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "338",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT s.full_name\nFROM superhero s\nJOIN hero_attribute ha ON ha.hero_id = s.id\nJOIN attribute a ON a.id = ha.attribute_id\nWHERE a.attribute_name = 'Strength'\n  AND s.full_name IS NOT NULL\n  AND ha.attribute_value = (\n      SELECT MAX(ha2.attribute_value)\n      FROM hero_attribute ha2\n      JOIN attribute a2 ON a2.id = ha2.attribute_id\n      WHERE a2.attribute_name = 'Strength'\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "342",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT CASE WHEN dc.cnt > mv.cnt THEN 'DC Comics' WHEN mv.cnt > dc.cnt THEN 'Marvel Comics' ELSE 'Tie' END AS publisher, ABS(dc.cnt - mv.cnt) AS difference FROM (SELECT COUNT(*) AS cnt FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'DC Comics') dc, (SELECT COUNT(*) AS cnt FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics') mv;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "347",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT sp.power_name, COUNT(*) AS hero_count\nFROM superhero s\nJOIN publisher p ON s.publisher_id = p.id\nJOIN hero_power hp ON s.id = hp.hero_id\nJOIN superpower sp ON hp.power_id = sp.id\nWHERE p.publisher_name = 'Marvel Comics'\n  AND s.full_name IS NOT NULL\n  AND TRIM(s.full_name) <> ''\nGROUP BY sp.power_name\nHAVING COUNT(*) = (\n    SELECT MAX(cnt) FROM (\n        SELECT COUNT(*) AS cnt\n        FROM superhero s2\n        JOIN publisher p2 ON s2.publisher_id = p2.id\n        JOIN hero_power hp2 ON s2.id = hp2.hero_id\n        WHERE p2.publisher_name = 'Marvel Comics'\n          AND s2.full_name IS NOT NULL\n          AND TRIM(s2.full_name) <> ''\n        GROUP BY hp2.power_id\n    )\n);",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "367",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(s.height_cm), 1) AS avg_height_cm, ROUND(AVG(s.weight_kg), 1) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas';",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "369",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(AVG(s.weight_kg)) FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id JOIN hero_power hp ON hp.hero_id = s.id JOIN superpower p ON hp.power_id = p.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND p.power_name = 'Flight' AND s.weight_kg IS NOT NULL;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "379",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN a.alignment = 'Good' THEN 1 ELSE 0 END) / COUNT(DISTINCT s.id), 2) FROM superhero s JOIN publisher p ON s.publisher_id = p.id JOIN alignment a ON s.alignment_id = a.id WHERE p.publisher_name = 'Marvel Comics' AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "382",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT CAST(SUM(CASE WHEN p.SEX = 'M' THEN 1 ELSE 0 END) AS REAL) / NULLIF(SUM(CASE WHEN p.SEX = 'F' THEN 1 ELSE 0 END), 0) AS ratio FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l JOIN Patient p2 ON p2.ID = l.ID WHERE l.UA > CASE WHEN p2.SEX = 'M' THEN 8.0 WHEN p2.SEX = 'F' THEN 6.5 END) AND p.SEX IN ('M', 'F');",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "383",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT ROUND(AVG(L.ALB), 4) AS avg_alb\nFROM Laboratory L\nJOIN Patient P ON L.ID = P.ID\nWHERE P.SEX = 'F'\n  AND P.Diagnosis LIKE '%SLE%'\n  AND L.PLT > 400;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "384",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT COUNT(DISTINCT l.ID) FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.TG >= 200 AND (julianday('2026-10-09') - julianday(p.Birthday)) / 365.25 > 50;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "388",
+   "difficulty": "moderate",
+   "correct": true,
+   "sql": "SELECT COUNT(DISTINCT L.ID) FROM Laboratory L JOIN Patient P ON P.ID = L.ID WHERE L.CRP LIKE '%+%' AND P.Description IS NULL;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "392",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT COUNT(*) FROM Patient p WHERE p.Birthday > '1960-01-01' AND EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Thrombosis = 1) AND NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.RNP IS NOT NULL AND l.RNP <> 'negative' AND CAST(l.RNP AS REAL) > 10);",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "403",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT p.SEX, COUNT(DISTINCT p.ID) AS patient_count\nFROM Patient p\nJOIN Laboratory l ON l.ID = p.ID\nWHERE l.ALB < 3.5\n  AND p.SEX IN ('F', 'M')\nGROUP BY p.SEX;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "418",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT l.ID, l.RNP\nFROM Laboratory l\nJOIN Patient p ON p.ID = l.ID\nWHERE strftime('%Y', p.`First Date`) = '1991'\n  AND l.RNP IS NOT NULL\n  AND l.RNP <> ''\n  AND l.RNP = (\n      SELECT MAX(l2.RNP)\n      FROM Laboratory l2\n      JOIN Patient p2 ON p2.ID = l2.ID\n      WHERE strftime('%Y', p2.`First Date`) = '1991'\n        AND l2.RNP IS NOT NULL\n        AND l2.RNP <> ''\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "428",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT ID, Date, RNP\nFROM Laboratory\nWHERE GOT >= 60\n  AND RNP IS NOT NULL\n  AND CAST(RNP AS REAL) = (\n      SELECT MAX(CAST(RNP AS REAL))\n      FROM Laboratory\n      WHERE GOT >= 60\n        AND RNP IS NOT NULL\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "429",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count\nFROM Patient p\nWHERE p.Birthday > '1980-01-01'\n  AND EXISTS (\n      SELECT 1\n      FROM Laboratory l\n      WHERE l.ID = p.ID\n        AND (\n            l.FG < 150 OR l.FG > 450\n            OR (\n                l.`U-PRO` IS NOT NULL\n                AND (\n                    TRIM(l.`U-PRO`) IN ('3', '4', '3+', '4+')\n                    OR (\n                        TRIM(l.`U-PRO`) NOT IN ('-', '0', 'TR', '1', '2', '1+', '2+', '3', '4', '3+', '4+')\n                        AND CAST(REPLACE(REPLACE(TRIM(l.`U-PRO`), '>=', ''), '+', '') AS REAL) >= 300\n                    )\n                )\n            )\n        )\n  );",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "431",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT COUNT(DISTINCT p.ID) AS patients_with_lab,\n       COUNT(DISTINCT CASE WHEN l.`T-BIL` >= 2.0 THEN p.ID END) AS patients_with_elevated_tbil\nFROM Patient p\nJOIN Laboratory l ON l.ID = p.ID\nWHERE p.SEX IS NULL;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "453",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT p.Diagnosis\nFROM Patient p\nWHERE p.`First Date` BETWEEN '1998-02-15' AND '1998-02-28'\n  AND p.Admission IS NOT NULL\n  AND TRIM(p.Admission) <> ''\n  AND LOWER(TRIM(p.Admission)) NOT LIKE '%outpatient%'\nORDER BY p.Birthday ASC, p.ID ASC\nLIMIT 1;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "465",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT COUNT(DISTINCT p.ID) AS female_patient_count\nFROM Patient p\nJOIN Laboratory l ON l.ID = p.ID\nWHERE p.SEX = 'F'\n  AND l.WBC > 3.5 AND l.WBC < 9.0\n  AND (l.FG <= 150 OR l.FG >= 450)\n  AND CAST(l.RNP AS REAL) > 15;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "474",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT DISTINCT b.bond_id\nFROM bond b\nJOIN connected c ON c.bond_id = b.bond_id\nJOIN atom a1 ON a1.atom_id = c.atom_id\nJOIN atom a2 ON a2.atom_id = c.atom_id2\nWHERE (a1.element = 'phosphorus' AND a2.element = 'nitrogen')\n   OR (a1.element = 'nitrogen' AND a2.element = 'phosphorus');",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "476",
+   "difficulty": "moderate",
+   "correct": false,
+   "sql": "SELECT COUNT(DISTINCT a.atom_id) FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#' INTERSECT SELECT a2.molecule_id FROM atom a2 WHERE a2.element IN ('P', 'Br'))",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "479",
+   "difficulty": "challenging",
+   "correct": true,
+   "sql": "SELECT\n  SUM(CASE WHEN all_single = 1 AND label = '+' THEN 1 WHEN all_single = 1 AND label = '-' THEN -1 ELSE 0 END) AS saturated_diff,\n  SUM(CASE WHEN all_single = 0 AND label = '+' THEN 1 WHEN all_single = 0 AND label = '-' THEN -1 ELSE 0 END) AS other_diff\nFROM (\n  SELECT\n    m.molecule_id,\n    m.label,\n    CASE WHEN EXISTS (\n      SELECT 1 FROM bond b\n      WHERE b.molecule_id = m.molecule_id\n        AND (b.bond_type IS NULL OR b.bond_type <> '-')\n    ) THEN 0 ELSE 1 END AS all_single\n  FROM molecule m\n  WHERE m.label IN ('+', '-')\n) t;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "482",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' ELSE 'NO' END AS carcinogenic, COUNT(b.bond_id) AS multiple_bonds FROM molecule m JOIN atom a ON a.molecule_id = m.molecule_id LEFT JOIN bond b ON b.molecule_id = m.molecule_id AND b.bond_type = '=' WHERE a.atom_id = 'TR041_10' GROUP BY m.molecule_id, m.label;",
+   "steps": 1,
+   "error": null
+  },
+  {
+   "id": "487",
+   "difficulty": "challenging",
+   "correct": false,
+   "sql": "SELECT COUNT(DISTINCT a.molecule_id) FROM atom a WHERE a.element = 'n' AND NOT EXISTS (SELECT 1 FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE (c.atom_id = a.atom_id OR c.atom_id2 = a.atom_id) AND b.bond_type IN ('=', '#'))",
+   "steps": 1,
+   "error": null
+  }
+ ]
+}
