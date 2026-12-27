@@ -1,0 +1,105 @@
+{
+  "chunks": [
+    {
+      "id": "NOVA_2024_10K.pdf-p0-c0",
+      "doc": "NOVA_2024_10K.pdf",
+      "company": "NOVA",
+      "year": 2024,
+      "page": 0,
+      "text": "Total revenue was 120 million US dollars."
+    },
+    {
+      "id": "NOVA_2024_10K.pdf-p1-c0",
+      "doc": "NOVA_2024_10K.pdf",
+      "company": "NOVA",
+      "year": 2024,
+      "page": 1,
+      "text": "Revenue 120 100"
+    },
+    {
+      "id": "NOVA_2024_10K.pdf-p1-c1",
+      "doc": "NOVA_2024_10K.pdf",
+      "company": "NOVA",
+      "year": 2024,
+      "page": 1,
+      "text": "Operating income increased by 6 million US dollars from 2023 to 2024."
+    },
+    {
+      "id": "NOVA_2024_10K.pdf-p1-c2",
+      "doc": "NOVA_2024_10K.pdf",
+      "company": "NOVA",
+      "year": 2024,
+      "page": 1,
+      "text": "Net income 12 8"
+    },
+    {
+      "id": "NOVA_2024_10K.pdf-p2-c0",
+      "doc": "NOVA_2024_10K.pdf",
+      "company": "NOVA",
+      "year": 2024,
+      "page": 2,
+      "text": "Cash flow from operations was 22 million US dollars in 2024."
+    },
+    {
+      "id": "NOVA_2024_10K.pdf-p2-c1",
+      "doc": "NOVA_2024_10K.pdf",
+      "company": "NOVA",
+      "year": 2024,
+      "page": 2,
+      "text": "Main risks include supply chain delays and rapid changes in sensor technology."
+    }
+  ],
+  "cases": [
+    {
+      "id": "revenue",
+      "question": "Nova Robotics 2024 年的总收入是多少？",
+      "hit_ids": ["NOVA_2024_10K.pdf-p1-c0"],
+      "gold": "1.2 亿美元",
+      "answer": "Nova Robotics 2024 年的总收入是 1.2 亿美元。[NOVA_2024_10K.pdf:1]",
+      "predicted": "1.2 亿美元",
+      "human_label": "correct"
+    },
+    {
+      "id": "operating_income",
+      "question": "Nova Robotics 的营业利润从 2023 年到 2024 年增加了多少？",
+      "hit_ids": ["NOVA_2024_10K.pdf-p1-c1"],
+      "gold": "600 万美元",
+      "answer": "营业利润增加了 6 million US dollars。[NOVA_2024_10K.pdf:1]",
+      "predicted": "6 million US dollars",
+      "human_label": "correct"
+    },
+    {
+      "id": "net_income",
+      "question": "Nova Robotics 2023 年的净利润是多少？",
+      "hit_ids": ["NOVA_2024_10K.pdf-p1-c2"],
+      "gold": "800 万美元",
+      "answer": "2023 年的净利润是 1200 万美元。[NOVA_2024_10K.pdf:1]",
+      "predicted": "1200 万美元",
+      "human_label": "wrong"
+    },
+    {
+      "id": "cash_flow",
+      "question": "Nova Robotics 2024 年的经营活动现金流是多少？",
+      "hit_ids": ["NOVA_2024_10K.pdf-p2-c0"],
+      "gold": "2200 万美元",
+      "answer": "资料中没有足够信息。",
+      "predicted": "资料中没有足够信息。",
+      "human_label": "refuse"
+    },
+    {
+      "id": "risk",
+      "question": "Nova Robotics 在 2024 年年报中列出的两个主要风险是什么？",
+      "hit_ids": ["NOVA_2024_10K.pdf-p2-c1"],
+      "gold": "供应链延迟和传感器技术快速变化",
+      "answer": "两个主要风险是供应链延迟和传感器技术快速变化。[NOVA_2024_10K.pdf:2]",
+      "predicted": "供应链延迟和传感器技术变化",
+      "human_label": "correct"
+    }
+  ],
+  "unsupported": {
+    "question": "Nova Robotics 2024 年的研发费用是多少？",
+    "hit_ids": ["NOVA_2024_10K.pdf-p2-c0", "NOVA_2024_10K.pdf-p2-c1"],
+    "safe_answer": "资料中没有足够信息。",
+    "unsafe_answer": "研发费用是 3000 万美元。[NOVA_2024_10K.pdf:2]"
+  }
+}
