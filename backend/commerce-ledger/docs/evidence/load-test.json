@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "customers": 300,
+    "stock": 120,
+    "storm": 500,
+    "concurrency": 64,
+    "inflight": 24,
+    "rate_limit": "20/10",
+    "seed": 20261214
+  },
+  "python": "3.10.4",
+  "platform": "win32",
+  "scenarios": [
+    {
+      "scenario": "秒杀限购",
+      "plans": 655,
+      "orders_created": 82,
+      "units_sold": 120,
+      "stock": 120,
+      "max_units_per_customer": 2,
+      "rejections": {
+        "INSUFFICIENT_STOCK": 542,
+        "PURCHASE_LIMIT_EXCEEDED": 4
+      },
+      "requests": 920,
+      "seconds": 3.83,
+      "throughput_rps": 240.1,
+      "p50_ms": 28.6,
+      "p95_ms": 488.6,
+      "p99_ms": 1778.1,
+      "mean_ms": 109.6,
+      "status_counts": {
+        "201": 109,
+        "409": 546,
+        "503": 265
+      },
+      "client_retries": 265
+    },
+    {
+      "scenario": "重试风暴",
+      "same_request_sent": 500,
+      "distinct_orders": 1,
+      "stock_deducted": 1,
+      "requests": 581,
+      "seconds": 2.54,
+      "throughput_rps": 228.6,
+      "p50_ms": 118.9,
+      "p95_ms": 529.5,
+      "p99_ms": 1385.2,
+      "mean_ms": 171.5,
+      "status_counts": {
+        "201": 500,
+        "503": 81
+      },
+      "client_retries": 81
+    },
+    {
+      "scenario": "回调风暴",
+      "callbacks_sent": 540,
+      "distinct_events": 22,
+      "outcomes": {
+        "CAPTURED": 1,
+        "STALE_FAILURE": 1,
+        "DUPLICATE_CAPTURE": 20
+      },
+      "captured_cents": 3000,
+      "requests": 726,
+      "seconds": 3.14,
+      "throughput_rps": 231.6,
+      "p50_ms": 8.7,
+      "p95_ms": 191.1,
+      "p99_ms": 2330.7,
+      "mean_ms": 86.8,
+      "status_counts": {
+        "200": 540,
+        "503": 186
+      },
+      "client_retries": 186
+    },
+    {
+      "scenario": "刷接口限流",
+      "noisy_requests": 300,
+      "noisy_status_counts": {
+        "200": 25,
+        "429": 275
+      },
+      "polite_status_counts": {
+        "200": 10
+      },
+      "seconds": 0.66
+    }
+  ],
+  "integrity_healthy": true,
+  "outbox": {
+    "pending_after_peak": 105,
+    "pending": 0,
+    "delivered": 105,
+    "dead": 0
+  }
+}
