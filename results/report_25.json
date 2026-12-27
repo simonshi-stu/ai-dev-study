@@ -1,0 +1,293 @@
+{
+ "seed": 20261214,
+ "configs": [
+  {
+   "config": "report · 400/50 · 原文 · 后筛 · 5 段",
+   "settings": {
+    "k": 5,
+    "query": "原文",
+    "before": false,
+    "size": 400
+   },
+   "total": 25,
+   "hit@1": 0.16,
+   "hit@5": 0.32,
+   "hit@10": 0.32,
+   "mrr": 0.22133333333333333,
+   "accuracy": 0.28,
+   "refusal_rate": 0.4,
+   "cost_cny": 0.0,
+   "rows": [
+    {
+     "id": "financebench_id_00005",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_00070",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_00215",
+     "rank": null,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00283",
+     "rank": 1,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_00382",
+     "rank": null,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00438",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_00499",
+     "rank": null,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_00591",
+     "rank": 2,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_00601",
+     "rank": 1,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_00735",
+     "rank": null,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_01091",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_01254",
+     "rank": null,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_01491",
+     "rank": 1,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_01865",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_02119",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_04103",
+     "rank": 5,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_04209",
+     "rank": 1,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_04302",
+     "rank": null,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_04481",
+     "rank": null,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_04735",
+     "rank": 3,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_05915",
+     "rank": 2,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_06655",
+     "rank": null,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_07966",
+     "rank": null,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_10420",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_10499",
+     "rank": null,
+     "label": "refuse"
+    }
+   ]
+  },
+  {
+   "config": "report · 600/80 · 原文 · 后筛 · 15 段",
+   "settings": {
+    "k": 15,
+    "query": "原文",
+    "before": false,
+    "size": 600
+   },
+   "total": 25,
+   "hit@1": 0.12,
+   "hit@5": 0.4,
+   "hit@10": 0.68,
+   "mrr": 0.2623982683982684,
+   "accuracy": 0.56,
+   "refusal_rate": 0.24,
+   "cost_cny": 0.419522,
+   "rows": [
+    {
+     "id": "financebench_id_00005",
+     "rank": 11,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00070",
+     "rank": 8,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00215",
+     "rank": null,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00283",
+     "rank": 2,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_00382",
+     "rank": 6,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00438",
+     "rank": 7,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_00499",
+     "rank": 8,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00591",
+     "rank": 2,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_00601",
+     "rank": 3,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_00735",
+     "rank": null,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_01091",
+     "rank": null,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_01254",
+     "rank": 10,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_01491",
+     "rank": 1,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_01865",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_02119",
+     "rank": null,
+     "label": "wrong"
+    },
+    {
+     "id": "financebench_id_04103",
+     "rank": 5,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_04209",
+     "rank": 1,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_04302",
+     "rank": 5,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_04481",
+     "rank": null,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_04735",
+     "rank": 3,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_05915",
+     "rank": 1,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_06655",
+     "rank": 2,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_07966",
+     "rank": 7,
+     "label": "correct"
+    },
+    {
+     "id": "financebench_id_10420",
+     "rank": null,
+     "label": "refuse"
+    },
+    {
+     "id": "financebench_id_10499",
+     "rank": 10,
+     "label": "wrong"
+    }
+   ]
+  }
+ ]
+}
