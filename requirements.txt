@@ -1,0 +1,4 @@
+-r requirements-dev.txt
+uvicorn>=0.55
+sentence-transformers>=6.3
+huggingface-hub>=2.6

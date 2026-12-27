@@ -1,0 +1,12 @@
+data/
+runs/
+.cache/
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pdf
+*.sqlite
+*.db
+!fixtures/**
