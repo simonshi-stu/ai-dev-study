@@ -7,6 +7,7 @@ agent/notes | agent-notes
 agent/text-to-sql-agent | text-to-sql-agent
 agent/order-ops-agent | order-ops-agent
 agent/agent-evolution | agent-evolution
+agent/grounded-support-agent | grounded-support-agent
 backend/notes | backend-notes
 backend/commerce-ledger | commerce-ledger
 backend/hotel-reservation-lab | hotel-reservation-lab

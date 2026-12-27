@@ -10,7 +10,7 @@
 | 机器学习和大模型 | [ml/notes](ml/notes/)：13 篇，有图和手算 | `ml/notes/code/` 里的 10 个小程序 |
 | 华为 AI 机考知识点 | [exam-notes](exam-notes/)：140 张知识卡，[在线阅读](https://simonshi-stu.github.io/huawei-ai-exam-notes/) | 刷题功能要自备题库文件 |
 | RAG | [rag/notes](rag/notes/)：切块、检索、重排、评测 | [annual-report-rag](rag/annual-report-rag/)：年报问答 |
-| Agent | [agent/notes](agent/notes/)：循环、工具、MCP、harness | [text-to-sql-agent](agent/text-to-sql-agent/)、[order-ops-agent](agent/order-ops-agent/)、[agent-evolution](agent/agent-evolution/) |
+| Agent | [agent/notes](agent/notes/)：循环、工具、MCP、harness | [text-to-sql-agent](agent/text-to-sql-agent/)、[order-ops-agent](agent/order-ops-agent/)、[agent-evolution](agent/agent-evolution/)、[grounded-support-agent](agent/grounded-support-agent/)：只按资料回答的客服 |
 | 后端 | [backend/notes](backend/notes/)：接口、事务、网络、手写题 | [commerce-ledger](backend/commerce-ledger/)、[hotel-reservation-lab](backend/hotel-reservation-lab/)、[database-learning-lab](backend/database-learning-lab/) |
 | 数据湖 | 说明写在项目里 | [order-refund-lakehouse](data-lake/order-refund-lakehouse/)：去重、迟到数据、回滚 |
 | 预防措施 | [safety](safety/)：防数据泄露、数据划分、死锁、老数据库 | `safety/code/deadlock_demo.py` |
