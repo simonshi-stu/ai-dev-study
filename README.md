@@ -1,21 +1,50 @@
 # AI 应用开发学习资料
 
-把分散的学习笔记和练习项目放在一起。每个目录都来自一个独立的小仓库，可以单独更新，也可以单独退回旧版本。
+一个能在自己电脑上打开的学习网站：机器学习、大模型、RAG、Agent、后端、数据湖和数据安全，共 9 类、374 课，其中 31 道是能直接运行的编程题。
 
-## 从哪里开始
+![学习路线首页](site/screenshot.jpg)
 
-| 想学什么 | 先看笔记 | 再看能运行的项目 |
-|---|---|---|
-| 底层进位制 | [number-systems](number-systems/)：补码、溢出、大整数加减乘 | 同一目录里的 `bigint.py` |
-| 机器学习和大模型 | [ml/notes](ml/notes/)：13 篇，有图和手算 | `ml/notes/code/` 里的 10 个小程序 |
-| 华为 AI 机考知识点 | [exam-notes](exam-notes/)：140 张知识卡，[在线阅读](https://simonshi-stu.github.io/huawei-ai-exam-notes/) | 刷题功能要自备题库文件 |
-| RAG | [rag/notes](rag/notes/)：切块、检索、重排、评测 | [annual-report-rag](rag/annual-report-rag/)：年报问答 |
-| Agent | [agent/notes](agent/notes/)：循环、工具、MCP、harness | [text-to-sql-agent](agent/text-to-sql-agent/)、[order-ops-agent](agent/order-ops-agent/)、[agent-evolution](agent/agent-evolution/)、[grounded-support-agent](agent/grounded-support-agent/)：只按资料回答的客服 |
-| 后端 | [backend/notes](backend/notes/)：接口、事务、网络、手写题 | [commerce-ledger](backend/commerce-ledger/)、[hotel-reservation-lab](backend/hotel-reservation-lab/)、[database-learning-lab](backend/database-learning-lab/) |
-| 数据湖 | 说明写在项目里 | [order-refund-lakehouse](data-lake/order-refund-lakehouse/)：去重、迟到数据、回滚 |
-| 预防措施 | [safety](safety/)：防数据泄露、数据划分、死锁、老数据库 | `safety/code/deadlock_demo.py` |
+## 启动
 
-`exam-notes` 是做好的网页，下载后打开里面的 `index.html`。其他笔记直接在 GitHub 上看。
+需要 Python 3.10 或更新版本。7 道编程题要用 numpy，其他内容不用装任何东西。
+
+```bash
+git clone https://github.com/simonshi-stu/ai-dev-study.git
+cd ai-dev-study
+python -m pip install numpy
+python start.py
+```
+
+Windows 可以直接双击 `start.cmd`。浏览器会自动打开 <http://127.0.0.1:8800/>，学的时候别关启动窗口。
+
+## 网站里有什么
+
+| 分类 | 内容 |
+|---|---|
+| 底层进位制 | 补码、溢出、大整数加减乘 |
+| 机器学习 | 常用模型、指标、聚类、统计和线性代数 |
+| 深度学习与大模型 | 神经网络、Transformer、优化器、训练和部署 |
+| RAG | 切块、检索、重排、评测，加一个年报问答项目 |
+| Agent | 循环、工具、MCP、记忆、评测，加四个项目 |
+| 数据安全和预防 | 防数据泄露、数据划分、死锁、老数据库 |
+| 后端与数据库 | 接口、事务、幂等、手写题，加三个项目 |
+| 数据湖 | 分层、去重、迟到数据、退回，加一个项目 |
+| AI 机考知识卡 | 140 张卡，按考点分类 |
+
+- **编程题**：在网页里写代码，点“运行”，会显示哪一组没过。每题有提示和参考答案。
+- **问答**：先藏起答案，自己说一遍再看。
+- **进度**：每课可以标“学会了”或“要复习”。记录存在浏览器里，换电脑不会跟过去。
+- **搜索**：按 `/` 就能输入，会搜到正文。
+
+编程题的代码会直接在你的电脑上运行，没有安全隔离，所以别粘贴看不懂的代码。机考刷题功能在 [exam-notes](exam-notes/) 里，要自备题库文件。
+
+## 加内容
+
+- **改笔记**：改完刷新网页就能看到。
+- **加编程题**：照着 [practice](practice/) 里的文件写一份，再运行 `python site/check_problems.py`。它会检查参考答案能通过、起始代码不能通过。
+- **加新文件或新章节**：改 [site/build.py](site/build.py) 开头的 `TRACKS`。
+
+每个内容目录都来自一个独立的小仓库，可以单独更新，也可以单独退回旧版本。
 
 ## 更新一个目录
 
@@ -25,7 +54,7 @@
 bash sync.sh rag/notes
 ```
 
-不写目录名，就更新全部。目录和小仓库的对应关系在 [repos.txt](repos.txt)。
+不写目录名，就更新全部。更新后会自动重做网站目录。目录和小仓库的对应关系在 [repos.txt](repos.txt)。
 
 ## 改坏了怎么退回
 
@@ -43,4 +72,4 @@ git commit -m "退回 rag/notes"
 
 ## 许可
 
-各目录里有 `LICENSE` 文件的，按那个文件执行。
+各目录里有 `LICENSE` 文件的，按那个文件执行。`site/vendor` 里是别人写的小工具（marked、highlight.js、KaTeX、CodeMirror），许可文件放在旁边。

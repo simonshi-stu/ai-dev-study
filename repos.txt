@@ -15,3 +15,4 @@ backend/database-learning-lab | database-learning-lab
 data-lake/order-refund-lakehouse | order-refund-lakehouse
 exam-notes | huawei-ai-exam-notes
 safety | safe-ai-data-notes
+data-lake/notes | data-lake-notes

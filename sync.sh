@@ -11,3 +11,10 @@ while IFS='|' read -r dir repo; do
   git subtree pull --squash --prefix="$dir" "${BASE:-https://github.com/simonshi-stu}/$repo.git" main -m "更新 $dir" </dev/null
 done < repos.txt
 if [ -z "$found" ]; then echo "repos.txt 里没有 $1"; exit 1; fi
+
+# 笔记的标题可能变了，重做网站目录
+for py in python3 python py; do "$py" -c "" >/dev/null 2>&1 && break; done   # Windows 上有时只有 py 能用
+"$py" -X utf8 -B site/build.py
+if ! git diff --quiet -- site/catalog.js site/search.js; then
+  git commit -qm "更新网站目录" -- site/catalog.js site/search.js
+fi

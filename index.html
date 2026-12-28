@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 应用开发学习站</title>
+<meta name="description" content="机器学习、大模型、RAG、Agent、后端和数据湖：按章节学，动手写代码。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f766e'/><path d='M9 17l5 5 9-12' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>document.documentElement.dataset.theme = localStorage.getItem("study-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")</script>
+<link rel="stylesheet" href="exam-notes/assets/katex/katex.min.css">
+<link rel="stylesheet" href="site/vendor/highlight.min.css">
+<link rel="stylesheet" href="site/vendor/codemirror.min.css">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <button class="icon menu" id="menu" aria-label="打开课程目录" aria-expanded="false">☰</button>
+  <a class="brand" href="#/">学习站</a>
+  <nav aria-label="主要页面"><a href="#/">路线</a><a href="#/practice">编程题</a><a href="#/review">复习</a></nav>
+  <form id="search" role="search"><input type="search" name="q" placeholder="搜索" aria-label="搜索课程" autocomplete="off"></form>
+  <button class="icon" id="theme" aria-label="切换深浅颜色">◐</button>
+</header>
+<div class="shell">
+  <aside id="side" aria-label="课程目录"></aside>
+  <main id="main" tabindex="-1"><p class="muted">正在打开…</p></main>
+</div>
+<noscript>这个网站需要打开 JavaScript。</noscript>
+<script src="site/vendor/marked.min.js"></script>
+<script src="site/vendor/highlight.min.js"></script>
+<script src="site/vendor/katex.min.js"></script>
+<script src="site/vendor/codemirror.min.js"></script>
+<script src="site/vendor/python.min.js"></script>
+<script src="site/catalog.js"></script>
+<script src="site/app.js"></script>
+</body>
+</html>
