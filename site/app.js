@@ -247,7 +247,7 @@ async function problem(x, body) {
     button.disabled = false;
   }
   button.onclick = run;
-  if (!await online()) { button.disabled = true; result.innerHTML = `<p class="muted">运行代码要在自己电脑上启动这个网站：下载仓库后，双击 <code>start.cmd</code>。</p>`; }
+  if (!await online()) { button.disabled = true; result.innerHTML = `<p class="muted">在线版不能运行代码。想判题，请在电脑上<a href="${REPO}#在自己电脑上启动" target="_blank" rel="noopener">下载并启动这个网站</a>。</p>`; }
 }
 
 /* ---------- 看文件 ---------- */
